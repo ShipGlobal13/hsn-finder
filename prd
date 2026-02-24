@@ -1,0 +1,416 @@
+Here is a **comprehensive and descriptive PRD** for the ShipGlobal AI HSN Classification Tool.
+
+---
+
+# Product Requirements Document (PRD)
+
+## Product: ShipGlobal AI – HSN & HTS (Harmonized Tariff Schedule) Classification Tool
+
+## URL: hsn.shipglobal.in
+
+## Version: 1.0
+
+## Owner: Product Team
+
+## Last Updated: 24 Feb 2026
+
+---
+
+# 1. Product Overview
+
+ShipGlobal AI HSN Classification Tool enables exporters to instantly identify the correct Indian HSN (Harmonized System of Nomenclature) or US HTS (Harmonized Tariff Schedule) code by uploading or capturing a product image.
+
+The tool uses AI-powered image recognition and classification intelligence to eliminate manual searching through lengthy customs classification tables. It is designed to reduce compliance errors, prevent shipment delays, and simplify international documentation.
+
+---
+
+# 2. Problem Statement
+
+Exporters often:
+
+* Select incorrect HSN codes
+* Face customs clearance delays
+* Experience shipment holds due to misclassification
+* Spend time manually searching classification lists
+* Make mistakes in duty calculation
+
+This tool aims to automate and simplify product classification using AI.
+
+---
+
+# 3. Goals & Success Metrics
+
+### Primary Goals
+
+1. Reduce incorrect HSN selection
+2. Improve shipment compliance accuracy
+3. Increase first-time correct classification rate
+4. Reduce support tickets related to HSN confusion
+
+### Success Metrics
+
+| Metric                            | Target      |
+| --------------------------------- | ----------- |
+| Classification accuracy           | >90%        |
+| Reduction in HSN-related disputes | -40%        |
+| Usage rate among new exporters    | +50%        |
+| Time to select HSN                | <15 seconds |
+
+---
+
+# 4. Target Users
+
+1. New exporters unfamiliar with classification rules
+2. D2C (Direct-to-Consumer) brands
+3. Multi-category sellers
+4. Marketplace sellers
+5. SMEs (Small and Medium Enterprises)
+6. Compliance teams
+
+---
+
+# 5. Core Features (MVP)
+
+## 5.1 Image-Based Classification
+
+Users can:
+
+* Capture image using camera
+* Upload image (JPG, PNG, WEBP)
+* Max size: 15MB
+
+System:
+
+* Runs AI image recognition
+* Identifies product category
+* Suggests top 3–5 matching HSN/HTS codes
+
+Output Includes:
+
+* 6-digit HSN
+* 8-digit HSN (India specific)
+* 10-digit HTS (US specific)
+* Short description
+* Confidence score
+
+---
+
+## 5.2 Dual Region Support
+
+User can toggle:
+
+* India (HSN)
+* United States (HTS)
+
+System must adjust classification logic based on selected region.
+
+---
+
+## 5.3 Suggested Codes Panel
+
+Display:
+
+* Top Recommended Code
+* Alternative Codes
+* Confidence %
+* Duty reference indicator (if available)
+
+User can:
+
+* Click to copy code
+* Add code to shipment
+* Save for later
+
+---
+
+## 5.4 Manual Correction
+
+User can:
+
+* Search by product name
+* Refine search using keywords
+* Override AI suggestion
+
+---
+
+# 6. Advanced Features (Phase 2)
+
+---
+
+## 6.1 Hybrid Input (Image + Text)
+
+User uploads image + adds description.
+
+AI combines:
+
+* Computer Vision
+* NLP (Natural Language Processing)
+
+Improves accuracy for:
+
+* Complex products
+* Multi-material items
+* Technical equipment
+
+---
+
+## 6.2 Material Detection
+
+AI attempts to detect:
+
+* Cotton
+* Plastic
+* Leather
+* Metal
+* Electronics
+* Food category
+
+Helps refine classification logic.
+
+---
+
+## 6.3 Smart Questioning Engine
+
+If ambiguity detected:
+System asks follow-up:
+
+Example:
+
+* Is this 100% cotton?
+* Is this for industrial use?
+* Is this battery-powered?
+
+Improves classification accuracy.
+
+---
+
+## 6.4 Duty & Tax Preview
+
+Show:
+
+* Basic Customs Duty
+* GST (Goods and Services Tax)
+* Estimated US import duty (if HTS selected)
+
+---
+
+## 6.5 Save & History
+
+User Dashboard:
+
+* Previously searched products
+* Saved HSN codes
+* Recently classified items
+
+---
+
+## 6.6 One-Click Add to Shipment
+
+If logged in:
+
+* “Use in Order” button
+* Auto-fill in Create Order flow
+
+---
+
+## 6.7 Bulk Image Upload (Pro Feature)
+
+* Upload multiple images
+* AI classifies each
+* Export as CSV
+
+---
+
+## 6.8 API Access
+
+Provide:
+
+* HSN Classification API
+* For enterprise sellers
+* Shopify / WooCommerce integration
+
+---
+
+# 7. UI Requirements
+
+---
+
+## 7.1 Hero Section
+
+Title:
+HSN Classification Made Simple
+
+Subtext:
+Upload or capture a product image to instantly identify the correct Indian HSN or US HTS code.
+
+Buttons:
+
+* Capture Image
+* Upload Image
+
+Supported formats display:
+JPG, PNG, WEBP • Max 15MB
+
+---
+
+## 7.2 Results Screen Layout
+
+Left Side:
+
+* Uploaded image preview
+
+Right Side:
+
+* Recommended Code
+* Description
+* Confidence Score
+* Alternate Codes
+* Copy Button
+* Use Code CTA
+
+---
+
+## 7.3 Dark Mode Toggle
+
+Include:
+
+* Light mode
+* Dark mode switch
+
+---
+
+# 8. Technical Architecture
+
+---
+
+## 8.1 AI Components
+
+1. Image Recognition Model
+2. Classification Mapping Engine
+3. Tariff Database
+4. NLP Layer
+5. Confidence Scoring Engine
+
+---
+
+## 8.2 Data Sources
+
+* Official WCO (World Customs Organization) HS data
+* Indian Customs HSN database
+* US ITC HTS database
+* Internal historical shipment data (anonymized)
+
+---
+
+## 8.3 APIs
+
+POST /classify-image
+Response:
+
+```
+{
+  recommended_code: "620342",
+  country: "India",
+  description: "Men’s cotton trousers",
+  confidence: 0.92,
+  alternate_codes: []
+}
+```
+
+---
+
+# 9. Non-Functional Requirements
+
+---
+
+## Performance
+
+* Response time < 5 seconds
+* Image processing < 3 seconds
+
+---
+
+## Security
+
+* Images auto-delete after processing
+* No permanent image storage unless user saves
+* HTTPS enforced
+
+---
+
+## Scalability
+
+* Must handle 100k daily classifications
+* Auto-scaling cloud architecture
+
+---
+
+## Accuracy
+
+* > 90% for common export categories
+* Continuous model training pipeline
+
+---
+
+# 10. Edge Cases
+
+| Scenario                   | Behavior                    |
+| -------------------------- | --------------------------- |
+| Blurry image               | Ask for better image        |
+| Multiple products in image | Ask user to isolate product |
+| Ambiguous product          | Ask clarifying questions    |
+| Unsupported product        | Offer manual search         |
+
+---
+
+# 11. Future Roadmap
+
+---
+
+### Phase 3
+
+* Voice-based classification
+* Barcode scanning
+* AI document parsing (Invoice → HSN extraction)
+* Country-specific compliance notes
+* Dangerous goods detection
+* Restricted product warning
+* Export eligibility validation
+
+---
+
+# 12. Risks & Mitigation
+
+| Risk                        | Mitigation                     |
+| --------------------------- | ------------------------------ |
+| Incorrect classification    | Show confidence + alternatives |
+| Legal liability             | Add disclaimer                 |
+| Model bias                  | Continuous retraining          |
+| Misuse for restricted goods | Add compliance layer           |
+
+---
+
+# 13. Legal Disclaimer
+
+“This AI tool provides suggested classifications. Final responsibility for correct HSN/HTS declaration lies with the exporter.”
+
+---
+
+# 14. Monetization Strategy
+
+* Free basic usage
+* Premium bulk upload
+* API access subscription
+* Enterprise compliance package
+
+---
+
+# 15. Open Questions
+
+1. Should this require login?
+2. Should free users get limited daily searches?
+3. Should we integrate it inside main dashboard?
+4. Should classification feed back into ML model automatically?
+
+---
+
